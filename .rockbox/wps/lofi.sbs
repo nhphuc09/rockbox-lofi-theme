@@ -1,0 +1,87 @@
+# lofi: lofi base skin (menus, browser, settings) - Rockbox, iPod Video / Classic (320x240)
+%wd
+%X(m_backdrop.bmp)
+%Fl(2,18-Jakarta-Bold.fnt)
+%Fl(3,15-Jakarta-Medium.fnt)
+%Fl(4,12-SpaceMono-Bold.fnt)
+%Fl(5,11-SpaceMono.fnt)
+%xl(n,m_noart.bmp,0,0)
+%xl(K,m_track.bmp,0,0)
+%xl(P,m_play.bmp,0,0,2)
+%xl(L,s_lock.bmp,0,0,2)
+%xl(Z,s_bolt.bmp,0,0,2)
+%xl(T,s_batt.bmp,0,0)
+%xl(O,b_empty.bmp,0,0)
+%xl(U,u_screen.bmp,0,0)
+%xl(I,lights.bmp,0,0,4)
+%Cl(0,0,36,36,c,c)
+%V(319,239,1,1,-)
+# %cs: 10 quick screen, 11 pitch, 21 USB
+%?if(%cs,=,21)<%Vd(u)%VI(usb)|%?if(%cs,=,10)<%Vd(q)%VI(full)|%?if(%cs,=,11)<%Vd(q)%VI(full)|%VI(list)%?mp<%Vd(z)|%Vd(m)>%Vd(h)>>>
+%?if(%cs,=,21)<|%Vd(s)%Vd(l)%?bc<%Vd(g)|%?if(%bl,<,21)<%Vd(r)|%Vd(w)>>>
+
+# fairy lights under the title, gently twinkling
+%Vl(l,0,33,320,9,-)
+%t(0.4)%xd(Ia);%t(0.4)%xd(Ib);%t(0.4)%xd(Ic);%t(0.4)%xd(Id)
+
+%Vi(list,16,42,288,140,-)
+
+%Vi(full,16,42,288,192,-)
+
+# USB: Rockbox draws its logo in the UI viewport, so shrink it to one invisible pixel
+%Vi(usb,0,0,1,1,-)%Vf(271B3D)%Vb(271B3D)
+
+%Vl(s,176,10,11,14,-)
+%?mh<%xd(Lb)|%xd(La)>
+
+%Vl(s,188,9,56,16,4)
+%Vf(FCF2EA)
+%ar%?cc<%cH:%cM|>
+
+%Vl(s,246,10,9,14,-)
+%?bc<%xd(Zb)|%xd(Za)>
+
+%Vl(s,258,9,50,16,-)
+%xd(T)
+
+%Vl(w,263,13,36,8,-)
+%bl(0,0,36,8,b_fill.bmp,backdrop,O)
+
+%Vl(g,263,13,36,8,-)
+%bl(0,0,36,8,b_charge.bmp,backdrop,O)
+
+%Vl(r,263,13,36,8,-)
+%bl(0,0,36,8,b_low.bmp,backdrop,O)
+
+%Vl(h,14,6,160,26,2)
+%Vf(FCF2EA)
+%s%?if(%Lt,=,Rockbox)<home|%?Lt<%Lt|home>>
+
+%Vl(q,14,6,160,26,2)
+%Vf(FCF2EA)
+%?if(%cs,=,10)<quick settings|pitch>
+
+%Vl(m,18,192,36,36,-)
+%?C<%Cd|%xd(n)>
+
+%Vl(m,62,190,196,22,3)
+%Vf(FCF2EA)
+%s%?it<%it|%fn>
+
+%Vl(m,62,210,196,16,5)
+%Vf(CCB4CC)
+%s%?ia<%ia|%?iA<%iA|>>
+
+%Vl(m,272,195,30,30,-)
+%?mp<%xd(Pa)|%xd(Pb)|%xd(Pa)|%xd(Pa)|%xd(Pa)>
+
+%Vl(m,62,228,200,3,-)
+%pb(0,0,200,3,m_fill.bmp,backdrop,K)
+
+%Vl(z,12,202,296,16,5)
+%Vf(CCB4CC)
+%acnothing playing ~ take a break
+
+# USB screen: one image, because Rockbox closes the font files while USB is connected
+%Vl(u,0,0,320,240,-)
+%xd(U)
